@@ -1,0 +1,6 @@
+torch==2.4.1
+numpy==2.1.1
+scipy==1.14.1
+matplotlib==3.9.2
+pytest==8.3.3
+ruff==0.6.9

@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "experiment_name": "fisher_cleanroom_all_arm_smoke_not_paper",
+  "profile": "smoke",
+  "protocol_id": "fisher-kpp-clean-room-v1-not-paper",
+  "arms": [
+    "vector_nomask",
+    "vector_mask",
+    "term_set",
+    "graph_m0",
+    "graph_m2",
+    "scratch"
+  ],
+  "training_seeds": [101],
+  "model": {
+    "backbone_width": 16,
+    "hidden_layers": 1,
+    "graph_encoder_width": 12,
+    "encoder_width_bounds": [1, 128],
+    "max_parameter_relative_mismatch": 0.01,
+    "periodic_axes": [0],
+    "coordinate_frequencies": [1.0],
+    "activation": "tanh",
+    "basis_initialization": "orthogonal",
+    "scratch_code_initial_value": 1.0
+  },
+  "meta_training": {
+    "steps": 1,
+    "learning_rate": 0.0005,
+    "n_interior": 2,
+    "report_every": 1,
+    "gradient_clip_norm": 10.0,
+    "orthogonality_weight": 0.0
+  },
+  "deployment": {
+    "steps": 1,
+    "learning_rate": 0.0002,
+    "n_interior": 2,
+    "report_every": 1,
+    "gradient_clip_norm": 10.0,
+    "orthogonality_weight": 0.0,
+    "threshold": 0.1
+  },
+  "reference": {
+    "n_modes": 16,
+    "n_times": 3,
+    "refinement_n_modes": 8,
+    "relative_tolerance": 1e-6,
+    "absolute_tolerance": 1e-8,
+    "maximum_step": 0.1,
+    "refinement_metric_tolerance": 1.0
+  },
+  "dtype": "float32",
+  "device": "cpu",
+  "evaluation_batch_size": 64,
+  "deterministic": true,
+  "torch_num_threads": 1
+}

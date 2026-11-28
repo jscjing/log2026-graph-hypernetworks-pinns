@@ -1,0 +1,33 @@
+cff-version: 1.2.0
+message: "Please cite the accompanying paper when using this code."
+type: software
+title: "Amortizing Physics-Informed Neural Solvers via Graph Hypernetworks"
+license: MIT
+authors:
+  - family-names: Jing
+    given-names: Cheng
+  - family-names: Verma
+    given-names: Abhishek
+  - family-names: Bera
+    given-names: Kallol
+  - family-names: He
+    given-names: Yixuan
+  - family-names: Lee
+    given-names: Kookjin
+preferred-citation:
+  type: unpublished
+  title: "Amortizing Physics-Informed Neural Solvers via Graph Hypernetworks"
+  authors:
+    - family-names: Jing
+      given-names: Cheng
+    - family-names: Verma
+      given-names: Abhishek
+    - family-names: Bera
+      given-names: Kallol
+    - family-names: He
+      given-names: Yixuan
+    - family-names: Lee
+      given-names: Kookjin
+  year: 2026
+  notes: "arXiv preprint arXiv:2609.19915 [cs.LG]"
+  url: "https://arxiv.org/abs/2609.19915"

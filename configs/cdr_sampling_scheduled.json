@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "profile": "submitted_fresh_seed",
+  "experiment_name": "legacy-cdr-high-reaction-scheduled-submitted-fresh-seeds",
+  "protocol": "scheduled",
+  "arms": ["vector", "set", "graph"],
+  "training_seeds_by_arm": {
+    "vector": [0, 1, 2],
+    "set": [0, 1, 2],
+    "graph": [0, 1, 2]
+  },
+  "model": {
+    "coordinate_width": 2,
+    "backbone_width": 256,
+    "coded_layers": 3,
+    "code_width": 256,
+    "activation": "tanh",
+    "basis_initialization": "orthogonal",
+    "code_transform": "submitted_direct_code",
+    "encoder_widths": {"vector": 390, "set": 338, "graph": 219},
+    "graph_message_passing_steps": 2,
+    "graph_residual_update": true,
+    "graph_jumping_knowledge": true
+  },
+  "optimization": {
+    "meta_steps": 30000,
+    "meta_report_every": 3000,
+    "learning_rate": 0.00025,
+    "adam_betas": [0.9, 0.999],
+    "adam_epsilon": 1e-8,
+    "weight_decay": 0.0,
+    "schedule": "none",
+    "gradient_clipping": "none",
+    "early_stopping": "none",
+    "orthogonality_weight": 0.0001
+  },
+  "collocation": {
+    "interior": 20000,
+    "initial": 1000,
+    "periodic": 1000,
+    "policy": "fresh_per_loss_evaluation",
+    "draw_order": ["interior_x", "interior_t", "initial_x", "periodic_t"]
+  },
+  "deployment": {
+    "steps": 3000,
+    "report_every": 200,
+    "modes": ["full", "frozen_bases"],
+    "traversal": "task_major_mode_minor",
+    "traversal_provenance": "reconstruction_choice_not_recovered",
+    "threshold": 0.1,
+    "threshold_operator": "inclusive_le",
+    "task_limit": null
+  },
+  "reference": {
+    "n_modes": 256,
+    "n_times": 101,
+    "relative_tolerance": 1e-8,
+    "absolute_tolerance": 1e-10,
+    "maximum_step": null,
+    "prediction_dtype": "float32",
+    "reference_dtype": "float64",
+    "metric": "global_frobenius_relative_l2",
+    "denominator_epsilon": 1e-30
+  },
+  "vector_statistics": {
+    "source": "five_grid_nodes_population_std_plus_1e-8",
+    "values": {
+      "a": {"mean": 7.0, "standard_deviation": 3.5355339159327377},
+      "D": {"mean": -2.0, "standard_deviation": 0.7071067911865476},
+      "r": {"mean": 5.5, "standard_deviation": 3.1819805253394637}
+    }
+  },
+  "runtime": {
+    "device": "cuda",
+    "dtype": "float32",
+    "amp": false,
+    "deterministic_algorithms": false
+  },
+  "safety": {
+    "output_unit": "one_arm_training_seed",
+    "resume_policy": "restart_incomplete_arm_seed",
+    "overwrite_policy": "forbid",
+    "paper_admissible": true
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "profile": "new_rebuttal_evidence",
+  "experiment_name": "cdr-high-reaction-5-to-2-ten-seed",
+  "protocol": "high_reaction_5_to_2",
+  "arms": ["vector", "set", "graph"],
+  "training_seeds_by_arm": {
+    "vector": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
+    "set": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
+    "graph": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+  },
+  "model": {
+    "coordinate_width": 2,
+    "backbone_width": 256,
+    "coded_layers": 3,
+    "code_width": 256,
+    "activation": "tanh",
+    "basis_initialization": "orthogonal",
+    "code_transform": "submitted_direct_code",
+    "encoder_widths": {"vector": 390, "set": 338, "graph": 219},
+    "graph_message_passing_steps": 2,
+    "graph_residual_update": true,
+    "graph_jumping_knowledge": true
+  },
+  "optimization": {
+    "meta_steps": 30000,
+    "meta_report_every": 3000,
+    "learning_rate": 0.00025,
+    "adam_betas": [0.9, 0.999],
+    "adam_epsilon": 1e-8,
+    "weight_decay": 0.0,
+    "schedule": "none",
+    "gradient_clipping": "none",
+    "early_stopping": "none",
+    "orthogonality_weight": 0.0001
+  },
+  "collocation": {
+    "interior": 512,
+    "initial": 128,
+    "periodic": 128,
+    "policy": "fresh_per_loss_evaluation",
+    "draw_order": ["interior_x", "interior_t", "initial_x", "periodic_t"]
+  },
+  "deployment": {
+    "steps": 3000,
+    "report_every": 200,
+    "modes": ["full"],
+    "traversal": "task_major_mode_minor",
+    "traversal_provenance": "predeclared_for_new_extension",
+    "threshold": 0.1,
+    "threshold_operator": "inclusive_le",
+    "task_limit": null
+  },
+  "reference": {
+    "n_modes": 256,
+    "n_times": 101,
+    "relative_tolerance": 1e-8,
+    "absolute_tolerance": 1e-10,
+    "maximum_step": null,
+    "prediction_dtype": "float32",
+    "reference_dtype": "float64",
+    "metric": "global_frobenius_relative_l2",
+    "denominator_epsilon": 1e-30
+  },
+  "vector_statistics": {
+    "source": "five_grid_nodes_population_std_plus_1e-8",
+    "values": {
+      "a": {"mean": 7.0, "standard_deviation": 3.5355339159327377},
+      "D": {"mean": -2.0, "standard_deviation": 0.7071067911865476},
+      "r": {"mean": 5.5, "standard_deviation": 3.1819805253394637}
+    }
+  },
+  "runtime": {
+    "device": "cpu",
+    "dtype": "float32",
+    "amp": false,
+    "deterministic_algorithms": false
+  },
+  "safety": {
+    "output_unit": "one_arm_training_seed",
+    "resume_policy": "restart_incomplete_arm_seed",
+    "overwrite_policy": "forbid",
+    "paper_admissible": true
+  },
+  "matched_pairing": {
+    "task_draw_policy": "draw_all_seven_then_train_declared_structures",
+    "common_five_task_pairing": true,
+    "collocation_stream_alignment": "seven_batches_per_step_with_no_forward_held_draws_for_five_to_two"
+  }
+}

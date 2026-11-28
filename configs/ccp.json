@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "experiment_name": "ccp_fixed_structure_graph_ablation_v1",
+  "profile": "prospective_scaled",
+  "protocol_id": "ccp_fixed_structure_graph_ablation_v1",
+  "arms": ["scratch", "vector", "set", "graph_m0", "graph_m2"],
+  "training_seeds": [0, 1, 2, 3, 4],
+  "model": {
+    "backbone_width": 96,
+    "coded_layers": 3,
+    "coordinate_feature_contract": "clean_periodic_3d",
+    "coordinate_features": ["xi", "sin(2*pi*tau)", "cos(2*pi*tau)"],
+    "activation": "tanh",
+    "basis_initialization": "orthogonal",
+    "max_parameter_relative_mismatch": 0.01,
+    "continuity_loss_weight": 0.003,
+    "poisson_loss_weight": 0.997,
+    "meta_orthogonality_weight": 0.0001
+  },
+  "meta_training": {
+    "steps": 3000,
+    "learning_rate": 0.00025,
+    "n_interior": 1024,
+    "report_every": 100,
+    "optimizer": "adam",
+    "schedule": "none",
+    "early_stopping": false,
+    "mode": "amortized",
+    "curriculum_hold_steps": 750,
+    "curriculum_full_step": 2250
+  },
+  "deployment": {
+    "steps": 3000,
+    "learning_rate": 0.00025,
+    "n_interior": 1024,
+    "report_every": 100,
+    "optimizer": "adam",
+    "schedule": "none",
+    "early_stopping": false,
+    "mode": "full_finetune",
+    "curriculum_hold_steps": null,
+    "curriculum_full_step": null
+  },
+  "reference": {
+    "solver": {
+      "n_cells": 200,
+      "steps_per_period": 2000,
+      "gummel_sweeps": 3,
+      "periods": 40,
+      "saved_time_levels": 200,
+      "capture_previous_period": false
+    },
+    "apply_validity_screen": true,
+    "require_all_cells": true,
+    "validation_required": true,
+    "validation_cell_indices": [5, 6],
+    "periodic_tolerance": 1e-10,
+    "timestep_tolerance": 0.0002
+  },
+  "primary_cell_indices": [5, 6],
+  "zero_shot_cell_indices": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11],
+  "dtype": "float32",
+  "device": "cpu",
+  "evaluation_batch_size": 32768,
+  "deterministic": true,
+  "torch_num_threads": 4
+}
